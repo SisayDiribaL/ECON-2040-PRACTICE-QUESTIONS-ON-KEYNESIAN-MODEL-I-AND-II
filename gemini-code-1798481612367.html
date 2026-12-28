@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECON 2030: The Keynesian Model Practice (150 Questions)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 940px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f4c81, #1d4ed8);
+      color: #fff; padding: 20px 24px; border-radius: 14px; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15,76,129,0.2);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .audio-controls { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem; color: var(--muted); margin-bottom: 8px;
+    }
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; background: var(--primary-light); width: 1%; transition: width 0.25s ease; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+    }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    }
+    .topic-tag { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .question-box {
+      padding: 18px; border: 2px dashed #93c5fd; border-radius: 12px; background: #eff6ff;
+      cursor: pointer; transition: all 0.2s ease; margin-bottom: 16px;
+    }
+    .question-box:hover { background: #dbeafe; border-color: #2563eb; }
+    .question-text { font-size: 1.12rem; font-weight: 650; line-height: 1.5; margin: 0 0 8px; }
+    .graph-wrap {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px;
+      margin: 12px 0; text-align: center; overflow-x: auto;
+    }
+    .hover-hint { font-size: 0.82rem; color: #1d4ed8; font-weight: 600; }
+    .options-container { display: none; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .options-container.visible { display: flex; }
+    .option-btn {
+      text-align: left; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: #fff; color: var(--text); font-size: 0.96rem; cursor: pointer; transition: 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #f8fafc; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+    .option-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+    .option-btn:disabled { cursor: default; opacity: 0.9; }
+    .fib-input {
+      width: 100%; padding: 12px 14px; font-size: 1rem; border: 1.5px solid var(--border);
+      border-radius: 10px; margin-bottom: 8px;
+    }
+    .feedback {
+      display: none; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 0.95rem; line-height: 1.5;
+    }
+    .feedback.visible { display: block; }
+    .feedback.success { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.error { background: var(--error-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .feedback.retry { background: var(--warn-bg); color: #78350f; border: 1px solid #fcd34d; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .btn {
+      border: none; padding: 10px 15px; border-radius: 8px; font-weight: 600; cursor: pointer;
+      font-size: 0.9rem; transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-audio { background: #0f766e; color: #fff; }
+    .btn-audio:hover { background: #0d9488; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .jump-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ECON 2030: The Keynesian Model Practice Bank (150 Questions)</h1>
+      <p>Hover over any question box to hear it read aloud (American English voice) and reveal answer choices. Two attempts per question with narrated explanations!</p>
+    </header>
+
+    <div class="controls-bar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="All">All (150)</button>
+        <button class="tab-btn" data-cat="MC">Multiple Choice (105)</button>
+        <button class="tab-btn" data-cat="TF">True/False (15)</button>
+        <button class="tab-btn" data-cat="FIB">Fill-in-Blank (15)</button>
+        <button class="tab-btn" data-cat="GRAPH">Graphical &amp; Adv (15)</button>
+      </div>
+      <div class="audio-controls">
+        <label><input type="checkbox" id="audioToggle" checked /> US Voice On</label>
+        <button class="btn btn-secondary" id="stopAudioBtn" style="padding:5px 10px;font-size:0.8rem;">Stop Audio</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="counterText">Question 1 of 150</span>
+      <span id="scoreText">Score: 0 / 0 answered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="card">
+      <div class="meta">
+        <span class="badge" id="qTypeBadge">Multiple Choice</span>
+        <span class="topic-tag" id="qTopic">Classical vs Keynesian</span>
+      </div>
+
+      <div class="question-box" id="questionBox" title="Hover or click to read aloud & reveal choices">
+        <p class="question-text" id="questionText"></p>
+        <div class="graph-wrap" id="graphWrap" style="display:none;"></div>
+        <div class="hover-hint" id="hoverHint">Hover your cursor here (or click) to read aloud &amp; show choices</div>
+      </div>
+
+      <div class="options-container" id="optionsContainer"></div>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-audio" id="readAgainBtn">🔊 Read Question &amp; Choices</button>
+          <button class="btn btn-secondary" id="submitFibBtn" style="display:none;">Submit Answer</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="jumpSelect" class="jump-select"></select>
+          <button class="btn btn-secondary" id="prevBtn">← Prev</button>
+          <button class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reusable inline SVG diagrams for Graphical Questions
+    const svgC = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="210" y2="20" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <text x="195" y="18" font-size="11" fill="#64748b">45° (C = Yd)</text>
+      <line x1="40" y1="145" x2="290" y2="45" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="292" y="48" font-size="11" font-weight="bold" fill="#1d4ed8">C</text>
+      <circle cx="152" cy="100" r="4" fill="#dc2626"/>
+      <text x="158" y="114" font-size="10" fill="#dc2626">Break-even</text>
+      <text x="14" y="148" font-size="10" fill="#1d4ed8">a</text>
+      <text x="15" y="25" font-size="11" fill="#334155">C</text>
+      <text x="285" y="208" font-size="11" fill="#334155">Disposable Income (Yd)</text>
+    </svg>`;
+
+    const svgCShift = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="145" x2="290" y2="70" stroke="#64748b" stroke-width="2"/>
+      <text x="294" y="73" font-size="11" fill="#475569">C1</text>
+      <line x1="40" y1="110" x2="290" y2="35" stroke="#15803d" stroke-width="2.5"/>
+      <text x="294" y="38" font-size="11" font-weight="bold" fill="#15803d">C2</text>
+      <line x1="160" y1="108" x2="160" y2="76" stroke="#15803d" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="166" y="94" font-size="10" fill="#15803d">Upward shift</text>
+      <text x="15" y="25" font-size="11" fill="#334155">C</text>
+      <text x="285" y="208" font-size="11" fill="#334155">Yd</text>
+    </svg>`;
+
+    const svgAE = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="210" y2="20" stroke="#64748b" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <text x="205" y="18" font-size="10" fill="#475569">45° (AE = Y)</text>
+      <line x1="40" y1="140" x2="300" y2="36" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="302" y="38" font-size="11" font-weight="bold" fill="#1d4ed8">AE</text>
+      <line x1="140" y1="100" x2="140" y2="190" stroke="#dc2626" stroke-dasharray="3,3"/>
+      <circle cx="140" cy="100" r="4" fill="#dc2626"/>
+      <text x="130" y="204" font-size="10" fill="#dc2626">Y*</text>
+      <text x="90" y="204" font-size="10" fill="#475569">Y1</text>
+      <text x="210" y="204" font-size="10" fill="#475569">Y2</text>
+      <text x="12" y="25" font-size="11" fill="#334155">AE</text>
+      <text x="285" y="208" font-size="11" fill="#334155">Real GDP (Y)</text>
+    </svg>`;
+
+    const svgGapRec = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="210" y2="20" stroke="#64748b" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <line x1="40" y1="145" x2="300" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="302" y="58" font-size="11" font-weight="bold" fill="#dc2626">AE1</text>
+      <line x1="175" y1="55" x2="175" y2="190" stroke="#0f766e" stroke-dasharray="4,2" stroke-width="2"/>
+      <text x="168" y="205" font-size="10" fill="#0f766e">Yf</text>
+      <text x="108" y="205" font-size="10" fill="#dc2626">Ye</text>
+      <circle cx="117" cy="118" r="4" fill="#dc2626"/>
+      <text x="12" y="25" font-size="11" fill="#334155">AE</text>
+      <text x="285" y="208" font-size="11" fill="#334155">Real GDP (Y)</text>
+    </svg>`;
+
+    const svgGapInf = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="210" y2="20" stroke="#64748b" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <line x1="40" y1="115" x2="300" y2="25" stroke="#b45309" stroke-width="2.5"/>
+      <text x="302" y="28" font-size="11" font-weight="bold" fill="#b45309">AE</text>
+      <line x1="115" y1="50" x2="115" y2="190" stroke="#0f766e" stroke-dasharray="4,2" stroke-width="2"/>
+      <text x="108" y="205" font-size="10" fill="#0f766e">Yf</text>
+      <text x="165" y="205" font-size="10" fill="#b45309">Ye</text>
+      <circle cx="170" cy="70" r="4" fill="#b45309"/>
+      <text x="12" y="25" font-size="11" fill="#334155">AE</text>
+      <text x="285" y="208" font-size="11" fill="#334155">Real GDP (Y)</text>
+    </svg>`;
+
+    const svgInv = `<svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="190" x2="40" y2="20" stroke="#334155" stroke-width="2"/>
+      <line x1="65" y1="45" x2="275" y2="165" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="278" y="168" font-size="11" font-weight="bold" fill="#1d4ed8">ID</text>
+      <text x="8" y="25" font-size="10" fill="#334155">r (%)</text>
+      <text x="270" y="208" font-size="10" fill="#334155">Investment (I)</text>
+    </svg>`;
+
+    const questions = [
+      // === MULTIPLE CHOICE (1-105) ===
+      { id:1, cat:"MC", topic:"Classical Theory & Adam Smith", q:"Who is widely regarded as the father of Classical economics and author of 'The Wealth of Nations' (1776)?", o:["John Maynard Keynes","Adam Smith","Jean-Baptiste Say","Karl Marx"], a:1, e:"Adam Smith authored 'The Wealth of Nations' and introduced the 'invisible hand' of self-regulating markets." },
+      { id:2, cat:"MC", topic:"Classical Theory & Adam Smith", q:"Adam Smith's 'invisible hand' suggests that:", o:["Governments must centrally plan all output.","Self-interested individuals in competitive markets promote society's overall well-being.","Prices should be fixed by law.","Saving always hurts the economy."], a:1, e:"Competition channels self-interest toward producing goods society values without central direction." },
+      { id:3, cat:"MC", topic:"Say's Law", q:"According to Say's Law:", o:["Demand creates its own supply.","Supply creates its own demand.","Wages are sticky downward.","Government spending is always needed."], a:1, e:"Jean-Baptiste Say argued that producing goods generates income equal to the value of those goods, creating demand." },
+      { id:4, cat:"MC", topic:"Classical vs Keynesian", q:"Classical economists believed that in the long run, the economy is naturally:", o:["Stuck in permanent recession.","Self-correcting at full employment.","Driven entirely by government deficits.","Dependent on fixed prices."], a:1, e:"Classical theory assumed flexible wages, prices, and interest rates quickly restore full employment." },
+      { id:5, cat:"MC", topic:"Classical vs Keynesian", q:"Which historical event sparked the Keynesian revolution in macroeconomic thinking?", o:["The Industrial Revolution","The Great Depression of the 1930s","World War I","The 1970s oil crisis"], a:1, e:"Prolonged high unemployment during the Great Depression challenged the Classical view of rapid self-correction." },
+      { id:6, cat:"MC", topic:"Keynesian Revolution", q:"In 'The General Theory of Employment, Interest and Money' (1936), Keynes argued that:", o:["Supply creates its own demand.","Insufficient aggregate demand can cause prolonged unemployment.","Prices and wages are perfectly flexible downward.","Recessions always end in a few weeks."], a:1, e:"Keynes focused on aggregate demand (spending) as the main driver of output and employment in the short run." },
+      { id:7, cat:"MC", topic:"Keynesian Revolution", q:"Keynes famously noted that 'in the long run, we are all dead,' emphasizing the importance of:", o:["Ignoring inflation forever.","Short-run stabilization policies.","Eliminating all taxes.","Fixed exchange rates."], a:1, e:"He argued policymakers shouldn't wait passively for slow long-run market adjustments during deep recessions." },
+      { id:8, cat:"MC", topic:"Classical vs Keynesian", q:"According to Keynes, why might the economy fail to automatically return to full employment during a recession?", o:["Wages and prices are often 'sticky' downward.","Consumers always spend 100% of their income.","Interest rates are always zero.","Say's Law always holds."], a:0, e:"Sticky wages and prices prevent markets from clearing quickly when aggregate demand falls." },
+      { id:9, cat:"MC", topic:"Consumption Function", q:"In the Keynesian consumption function C = a + bYd, what does 'a' represent?", o:["Marginal propensity to consume","Autonomous consumption","Disposable income","Induced saving"], a:1, e:"'a' is autonomous consumption—spending that occurs even when disposable income (Yd) is zero." },
+      { id:10, cat:"MC", topic:"Consumption Function", q:"In C = a + bYd, what does 'b' represent?", o:["Autonomous saving","Marginal propensity to consume (MPC)","Marginal propensity to save (MPS)","The spending multiplier"], a:1, e:"'b' is the slope of the consumption function, known as the MPC." },
+      { id:11, cat:"MC", topic:"Autonomous Consumption", q:"Autonomous consumption is financed primarily through:", o:["Current wages only.","Dissaving (drawing down past savings or borrowing).","Export surpluses.","Corporate retained earnings."], a:1, e:"When Yd = 0, households must borrow or use previous savings to fund basic autonomous consumption." },
+      { id:12, cat:"MC", topic:"Saving & Dissaving", q:"If disposable income (Yd) is $500 and consumption (C) is $600, household saving (S) is:", o:["$100","-$100 (dissaving)","$1,100","$0"], a:1, e:"S = Yd - C = 500 - 600 = -$100, meaning households are dissaving." },
+      { id:13, cat:"MC", topic:"Saving & Dissaving", q:"At the break-even level of disposable income:", o:["C = 0","S = 0 and C = Yd","MPC = 1","MPS = 0"], a:1, e:"At break-even income, households consume exactly 100% of their disposable income, so saving is zero." },
+      { id:14, cat:"MC", topic:"MPC & MPS", q:"The Marginal Propensity to Consume (MPC) is defined as:", o:["C / Yd","ΔC / ΔYd","ΔYd / ΔC","S / Yd"], a:1, e:"MPC measures the fraction of an additional dollar of disposable income that is spent on consumption." },
+      { id:15, cat:"MC", topic:"MPC & MPS", q:"The Marginal Propensity to Save (MPS) is defined as:", o:["ΔS / ΔYd","S / Yd","ΔC / ΔS","1 + MPC"], a:0, e:"MPS is the fraction of an additional dollar of disposable income that is saved." },
+      { id:16, cat:"MC", topic:"MPC + MPS = 1", q:"Because every extra dollar of disposable income must be either consumed or saved:", o:["MPC - MPS = 1","MPC + MPS = 1","MPC × MPS = 1","MPC / MPS = 1"], a:1, e:"ΔC + ΔS = ΔYd, so dividing by ΔYd yields MPC + MPS = 1." },
+      { id:17, cat:"MC", topic:"MPC & MPS", q:"If disposable income rises by $1,000 and consumption rises by $800, what is the MPC?", o:["0.2","0.8","1.25","0.5"], a:1, e:"MPC = ΔC / ΔYd = 800 / 1000 = 0.8." },
+      { id:18, cat:"MC", topic:"MPC + MPS = 1", q:"If MPC is 0.75, what must MPS be?", o:["0.75","0.25","1.25","4.0"], a:1, e:"MPS = 1 - MPC = 1 - 0.75 = 0.25." },
+      { id:19, cat:"MC", topic:"MPC & MPS", q:"If disposable income increases by $2,000 and saving increases by $600, what is the MPC?", o:["0.3","0.7","0.6","0.4"], a:1, e:"MPS = 600 / 2000 = 0.3, so MPC = 1 - 0.3 = 0.7." },
+      { id:20, cat:"MC", topic:"Graphic Analysis of MPC", q:"Graphically, the MPC equals the:", o:["Vertical intercept of the consumption function.","Slope of the consumption function.","Slope of the 45-degree line.","Horizontal intercept of the saving function."], a:1, e:"Rise over run along the consumption line is ΔC / ΔYd, which is the MPC." },
+      { id:21, cat:"MC", topic:"Consumption Movements vs Shifts", q:"A change in disposable income (Yd) causes:", o:["A shift of the entire consumption function.","A movement along the same consumption function.","A change in autonomous consumption.","A shift in the 45-degree line."], a:1, e:"Only Yd is on the horizontal axis, so changing Yd moves you along the existing C curve." },
+      { id:22, cat:"MC", topic:"Consumption Shifters", q:"Which of the following will shift the consumption function UPWARD?", o:["A decrease in household wealth.","An increase in real interest rates.","An increase in consumer confidence/expectations.","A drop in disposable income."], a:2, e:"Optimistic expectations encourage more spending at every level of income, shifting C upward." },
+      { id:23, cat:"MC", topic:"Consumption Shifters", q:"If the stock market crashes and household wealth drops sharply, the consumption function will:", o:["Shift downward.","Shift upward.","Stay unchanged.","Become vertical."], a:0, e:"Lower wealth reduces consumption at every income level (negative wealth effect)." },
+      { id:24, cat:"MC", topic:"Consumption Shifters", q:"An increase in the real interest rate typically causes the consumption function to:", o:["Shift upward.","Shift downward.","Move rightward along the curve.","Double in slope."], a:1, e:"Higher interest rates make borrowing costlier and saving more rewarding, reducing consumption at each Yd." },
+      { id:25, cat:"MC", topic:"Consumption Shifters", q:"A rise in the overall price level reduces the real value of cash balances (wealth effect), causing the consumption function to:", o:["Shift upward.","Shift downward.","Become steeper.","Rotate clockwise."], a:1, e:"Lower real purchasing power of wealth reduces consumption at every real income level." },
+      { id:26, cat:"MC", topic:"Consumption Shifters", q:"If households expect a major recession and job losses next year, what happens to current consumption?", o:["It shifts upward.","It shifts downward.","Only autonomous saving falls.","Nothing changes."], a:1, e:"Fear of lower future income leads households to save more now, shifting the C curve down." },
+      { id:27, cat:"MC", topic:"Consumption Function", q:"Given C = 200 + 0.8Yd, if Yd = $1,000, what is total consumption (C)?", o:["$800","$1,000","$1,200","$200"], a:1, e:"C = 200 + 0.8(1000) = 200 + 800 = $1,000." },
+      { id:28, cat:"MC", topic:"Saving Function", q:"Given C = 200 + 0.8Yd, what is the corresponding saving function?", o:["S = 200 + 0.2Yd","S = -200 + 0.2Yd","S = -200 + 0.8Yd","S = 200 - 0.8Yd"], a:1, e:"S = Yd - C = Yd - (200 + 0.8Yd) = -200 + 0.2Yd." },
+      { id:29, cat:"MC", topic:"Investment (I)", q:"In macroeconomics, 'investment' (I) refers to:", o:["Buying stocks and bonds.","Spending on new capital goods, factories, equipment, and inventories.","Putting money into a savings account.","Paying personal income taxes."], a:1, e:"Economic investment is physical capital formation, not financial asset purchases." },
+      { id:30, cat:"MC", topic:"Investment Demand Curve", q:"The investment demand curve slopes downward because:", o:["Higher interest rates raise borrowing costs, reducing profitable investment projects.","Lower interest rates discourage business expansion.","Technology always gets worse.","Taxes fall when interest rates rise."], a:0, e:"As the real interest rate rises, fewer investment projects have an expected return above the borrowing cost." },
+      { id:31, cat:"MC", topic:"Investment Shifters", q:"Which of the following shifts the investment demand curve to the RIGHT?", o:["Higher business taxes.","Pessimistic business expectations.","A breakthrough in productive technology.","Excess unused factory capacity."], a:2, e:"New technology boosts expected returns on capital, increasing investment at every interest rate." },
+      { id:32, cat:"MC", topic:"Investment Shifters", q:"If firms are operating near 100% capacity utilization, they are likely to:", o:["Decrease planned investment.","Increase planned investment to expand capacity.","Stop borrowing forever.","Shift AE downward."], a:1, e:"High capacity utilization pressures firms to buy new equipment and build facilities." },
+      { id:33, cat:"MC", topic:"Investment Shifters", q:"An increase in corporate/business taxes will cause the investment demand curve to:", o:["Shift right.","Shift left.","Move downward along the same curve.","Become vertical."], a:1, e:"Higher taxes reduce after-tax expected returns, lowering planned investment." },
+      { id:34, cat:"MC", topic:"Investment as Autonomous", q:"In the simple Keynesian AE model, planned investment (I) is treated as autonomous, meaning it:", o:["Depends heavily on current GDP (Y).","Is assumed constant regardless of the current level of Real GDP (Y).","Is always zero.","Equals taxes."], a:1, e:"Autonomous investment is drawn as a horizontal line when plotted against Real GDP (Y)." },
+      { id:35, cat:"MC", topic:"Keynes on Investment", q:"Keynes argued that investment is the most volatile component of aggregate expenditure largely because of:", o:["Constant interest rates.","'Animal spirits' (fluctuating business optimism and pessimism).","Fixed government budgets.","Constant population."], a:1, e:"Keynes used 'animal spirits' to describe sudden waves of investor confidence or fear." },
+      { id:36, cat:"MC", topic:"Government Spending (G)", q:"In the Keynesian AE model, government spending (G) is treated as:", o:["Autonomous (independent of Real GDP).","A fixed percentage of consumption.","Strictly downward sloping.","Included in net exports."], a:0, e:"G is set by policy decisions rather than directly determined by the current level of GDP." },
+      { id:37, cat:"MC", topic:"Net Exports (NX)", q:"Net exports (NX) is calculated as:", o:["Imports minus Exports (M - X)","Exports minus Imports (X - M)","Exports plus Imports (X + M)","G - T"], a:1, e:"NX = X - M." },
+      { id:38, cat:"MC", topic:"Net Exports (NX)", q:"If a country exports $500 billion and imports $650 billion, its net exports (NX) equal:", o:["+$150 billion","-$150 billion (trade deficit)","$1,150 billion","$0"], a:1, e:"NX = 500 - 650 = -$150 billion." },
+      { id:39, cat:"MC", topic:"Aggregate Expenditure (AE)", q:"The formula for total Aggregate Expenditure (AE) in an open economy is:", o:["AE = C + S + T","AE = C + I + G + (X - M)","AE = C + I - G","AE = Y - T"], a:1, e:"Total spending across households, firms, government, and the foreign sector is C + I + G + NX." },
+      { id:40, cat:"MC", topic:"The 45-Degree Line", q:"In the Keynesian Cross diagram, every point on the 45-degree line represents:", o:["AE > Y","AE < Y","AE = Y (Aggregate Expenditure equals Real GDP)","Full employment only"], a:2, e:"The 45-degree reference line shows all points where total spending equals total output/income." },
+      { id:41, cat:"MC", topic:"AE Function", q:"In the simple AE model where I, G, and NX are autonomous, the slope of the AE line equals:", o:["MPS","MPC","1 / MPC","1"], a:1, e:"Because only C changes with Y in the basic model, the slope of AE is the MPC." },
+      { id:42, cat:"MC", topic:"Keynesian Equilibrium", q:"Macroeconomic equilibrium in the Keynesian AE model occurs where:", o:["Unplanned inventory change is zero (AE = Y).","Imports equal exports.","The budget is balanced.","MPC = 1."], a:0, e:"When planned spending equals output, firms have zero unplanned inventory changes." },
+      { id:43, cat:"MC", topic:"Macroeconomic Conditions", q:"When Real GDP (Y) is GREATER than Aggregate Expenditure (AE), the economy experiences:", o:["A shortage and unplanned inventory depletion.","A surplus and unplanned inventory accumulation.","Equilibrium.","Hyperinflation."], a:1, e:"Firms produced more than buyers want to purchase, so unsold goods pile up in inventory." },
+      { id:44, cat:"MC", topic:"Macroeconomic Conditions", q:"When firms experience unplanned inventory accumulation, how do they respond?", o:["Increase production and hire more workers.","Cut back production and lay off workers, lowering GDP toward equilibrium.","Double their prices immediately.","Increase planned investment."], a:1, e:"Excess unsold inventory signals firms to reduce output until Y falls to AE." },
+      { id:45, cat:"MC", topic:"Macroeconomic Conditions", q:"When Aggregate Expenditure (AE) is GREATER than Real GDP (Y), the economy experiences:", o:["Unplanned inventory depletion (shortage).","Unplanned inventory accumulation (surplus).","Equilibrium.","Falling GDP."], a:0, e:"Buyers want more than was produced, pulling goods off shelves faster than expected." },
+      { id:46, cat:"MC", topic:"Macroeconomic Conditions", q:"When firms experience unplanned inventory depletion, they respond by:", o:["Cutting production.","Increasing production and employment, raising GDP toward equilibrium.","Shutting down factories.","Increasing taxes."], a:1, e:"Low inventories encourage firms to expand output until Y rises to meet AE." },
+      { id:47, cat:"MC", topic:"Tabular Analysis", q:"Suppose at Y = $4,000, C = $3,200, I = $500, G = $400, NX = -$100. What is the state of the economy?", o:["Surplus","Shortage","Equilibrium","Recessionary gap"], a:2, e:"AE = 3200 + 500 + 400 - 100 = $4,000. Since AE = Y, the economy is in equilibrium." },
+      { id:48, cat:"MC", topic:"Tabular Analysis", q:"Suppose at Y = $5,000, C = $3,800, I = $500, G = $400, NX = $0. What is unplanned inventory change?", o:["+$300 (accumulation)","-$300 (depletion)","$0","+$500"], a:0, e:"AE = $4,700. Since Y ($5,000) > AE ($4,700), there is $300 of unplanned inventory accumulation." },
+      { id:49, cat:"MC", topic:"Tabular Analysis", q:"Suppose at Y = $3,000, AE = $3,400. What happens to unplanned inventories and Real GDP?", o:["Inventories accumulate; GDP falls.","Inventories deplete; GDP rises.","Inventories unchanged; GDP unchanged.","Inventories deplete; GDP falls."], a:1, e:"Shortage of $400 causes unplanned inventory depletion, prompting firms to raise output." },
+      { id:50, cat:"MC", topic:"Spending Multiplier", q:"The spending multiplier explains why:", o:["An initial change in autonomous spending leads to a larger total change in Real GDP.","Saving always equals zero.","Taxes never affect GDP.","Prices never change."], a:0, e:"One person's spending becomes another person's income, triggering repeated rounds of consumption." },
+      { id:51, cat:"MC", topic:"Spending Multiplier Formula", q:"The simple spending multiplier formula is:", o:["1 / MPC","1 / MPS (or 1 / (1 - MPC))","MPC / MPS","1 - MPC"], a:1, e:"Multiplier k = 1 / (1 - MPC) = 1 / MPS." },
+      { id:52, cat:"MC", topic:"Calculating the Multiplier", q:"If MPC = 0.8, what is the spending multiplier?", o:["2","4","5","10"], a:2, e:"k = 1 / (1 - 0.8) = 1 / 0.2 = 5." },
+      { id:53, cat:"MC", topic:"Calculating the Multiplier", q:"If MPC = 0.75, what is the spending multiplier?", o:["2","3","4","5"], a:2, e:"k = 1 / (1 - 0.75) = 1 / 0.25 = 4." },
+      { id:54, cat:"MC", topic:"Calculating the Multiplier", q:"If MPS = 0.25 and government spending increases by $100 billion, Real GDP will increase by:", o:["$25 billion","$100 billion","$400 billion","$500 billion"], a:2, e:"k = 1 / 0.25 = 4. ΔY = 4 × $100B = $400B." },
+      { id:55, cat:"MC", topic:"Calculating the Multiplier", q:"If MPC = 0.5 and autonomous investment falls by $40 billion, Real GDP will:", o:["Fall by $40 billion.","Fall by $80 billion.","Rise by $80 billion.","Fall by $20 billion."], a:1, e:"k = 1 / 0.5 = 2. ΔY = 2 × (-$40B) = -$80B." },
+      { id:56, cat:"MC", topic:"Multiplier Arithmetic Derivation", q:"In the geometric series derivation of the spending multiplier, 1 + MPC + MPC² + MPC³ + ... equals:", o:["1 / MPC","1 / (1 - MPC)","MPC / (1 - MPC)","1 - MPS"], a:1, e:"The sum of an infinite geometric series with ratio r = MPC (0 < MPC < 1) is 1 / (1 - MPC)." },
+      { id:57, cat:"MC", topic:"Multiplier & MPC", q:"As the MPC increases, the size of the spending multiplier:", o:["Increases.","Decreases.","Stays constant.","Becomes negative."], a:0, e:"A higher MPC means households spend more of each new dollar, strengthening each multiplier round." },
+      { id:58, cat:"MC", topic:"Tax Multiplier", q:"The simple lump-sum tax multiplier formula is:", o:["1 / (1 - MPC)","-MPC / MPS (or -MPC / (1 - MPC))","MPS / MPC","1 / MPC"], a:1, e:"The tax multiplier is negative and 1 smaller in magnitude than the spending multiplier." },
+      { id:59, cat:"MC", topic:"Tax Multiplier", q:"If MPC = 0.8, what is the tax multiplier?", o:["-5","-4","+4","-0.8"], a:1, e:"Tax multiplier = -0.8 / 0.2 = -4." },
+      { id:60, cat:"MC", topic:"Tax Multiplier", q:"Why is the tax multiplier smaller in absolute value than the spending multiplier?", o:["Part of a tax cut is saved rather than spent immediately.","Government spending is always wasted.","Taxes never affect consumption.","Saving lowers inflation."], a:0, e:"For a $1 tax cut, initial spending rises by only $MPC, whereas $1 of G raises initial spending by the full $1." },
+      { id:61, cat:"MC", topic:"Recessionary Gap", q:"A recessionary gap exists when:", o:["Equilibrium GDP is greater than full-employment GDP (Ye > Yf).","Equilibrium GDP is less than full-employment GDP (Ye < Yf).","Inflation is too high.","Imports equal zero."], a:1, e:"There is insufficient aggregate expenditure to reach full-employment output." },
+      { id:62, cat:"MC", topic:"Inflationary Gap", q:"An inflationary gap exists when:", o:["Ye > Yf (excess aggregate expenditure above full employment).","Ye < Yf.","Unemployment is 15%.","AE is zero."], a:0, e:"Excess spending pushes the economy beyond its sustainable full-employment capacity, driving inflation." },
+      { id:63, cat:"MC", topic:"Closing a Recessionary Gap (G)", q:"If Yf = $1,000B, Ye = $800B, and MPC = 0.75 (multiplier = 4), how much must G increase to close the recessionary gap?", o:["$200B","$50B","$100B","$800B"], a:1, e:"GDP gap = $200B. ΔG = Gap / k = 200 / 4 = $50B." },
+      { id:64, cat:"MC", topic:"Closing a Recessionary Gap (T)", q:"Using the same numbers (GDP gap = -$200B, MPC = 0.75), how much must taxes (T) be cut to close the gap?", o:["$50B","$66.67B","$200B","$150B"], a:1, e:"Tax multiplier = -0.75 / 0.25 = -3. ΔT = 200 / (-3) = -$66.67B." },
+      { id:65, cat:"MC", topic:"Closing an Inflationary Gap (G)", q:"If Yf = $900B, Ye = $1,100B, and MPC = 0.8 (multiplier = 5), how should G change to close the inflationary gap?", o:["Increase G by $40B","Decrease G by $40B","Decrease G by $200B","Increase G by $200B"], a:1, e:"Excess GDP = $200B. ΔG = -200 / 5 = -$40B." },
+      { id:66, cat:"MC", topic:"Closing an Inflationary Gap (T)", q:"Using the same numbers (excess GDP = $200B, MPC = 0.8, tax multiplier = -4), how should taxes (T) change?", o:["Increase T by $50B","Decrease T by $50B","Increase T by $40B","Increase T by $200B"], a:0, e:"ΔT = -200 / (-4) = +$50B tax increase." },
+      { id:67, cat:"MC", topic:"Balanced Budget Multiplier", q:"If both G and T increase by the exact same amount ($50B), what happens to Real GDP in the simple model?", o:["No change.","It rises by $50B (balanced budget multiplier = 1).","It falls by $50B.","It rises by $250B."], a:1, e:"Spending multiplier + Tax multiplier = (1/MPS) + (-MPC/MPS) = 1." },
+      { id:68, cat:"MC", topic:"Classical vs Keynesian", q:"According to Say's Law, general overproduction (a prolonged glut) across the entire economy is:", o:["Impossible.","Inevitable every year.","Caused by unions.","Solved only by deficits."], a:0, e:"Say's Law asserts total income generated by production is always enough to buy total output." },
+      { id:69, cat:"MC", topic:"Classical Theory", q:"Classical economists viewed saving as a virtue because saved dollars:", o:["Vanish from the economy.","Flow into financial markets to fund business investment.","Reduce the money supply.","Cause unemployment."], a:1, e:"Interest rates adjust so saving equals investment (S = I)." },
+      { id:70, cat:"MC", topic:"Keynesian View on Saving", q:"The 'paradox of thrift' states that if everyone simultaneously tries to save more during a recession:", o:["GDP skyrockets.","Lower consumption reduces total income and GDP.","Exports double.","Interest rates hit 20%."], a:1, e:"Spending cuts reduce others' incomes, potentially lowering overall economic activity." },
+      { id:71, cat:"MC", topic:"Consumption Function", q:"In C = 150 + 0.6Yd, what is autonomous consumption?", o:["0.6","150","90","0.4"], a:1, e:"The constant intercept term 150 is autonomous consumption." },
+      { id:72, cat:"MC", topic:"Consumption Function", q:"In C = 150 + 0.6Yd, what is the break-even level of Yd?", o:["$150","$250","$375","$500"], a:2, e:"Set Yd = 150 + 0.6Yd -> 0.4Yd = 150 -> Yd = $375." },
+      { id:73, cat:"MC", topic:"Saving Function", q:"When Yd is below break-even income, household saving is:", o:["Positive.","Negative (dissaving).","Equal to GDP.","Equal to investment."], a:1, e:"Consumption exceeds disposable income, so S < 0." },
+      { id:74, cat:"MC", topic:"Saving Function", q:"When Yd is above break-even income, household saving is:", o:["Positive.","Negative.","Zero.","Constant."], a:0, e:"Households spend less than they earn, so S > 0." },
+      { id:75, cat:"MC", topic:"MPC & MPS", q:"The slope of the saving function equals:", o:["MPC","MPS","1 / MPC","-1"], a:1, e:"ΔS / ΔYd is the Marginal Propensity to Save (MPS)." },
+      { id:76, cat:"MC", topic:"MPC & MPS", q:"If MPC = 0.9, then out of an extra $100 of disposable income, households spend:", o:["$10","$90","$100","$50"], a:1, e:"ΔC = MPC × ΔYd = 0.9 × $100 = $90." },
+      { id:77, cat:"MC", topic:"MPC & MPS", q:"If MPC = 0.6, the spending multiplier is:", o:["1.5","2.5","4.0","6.0"], a:1, e:"k = 1 / (1 - 0.6) = 1 / 0.4 = 2.5." },
+      { id:78, cat:"MC", topic:"Consumption Shifters", q:"Easier access to consumer credit (e.g., lower down payments) shifts the consumption function:", o:["Upward.","Downward.","To the left.","Not at all."], a:0, e:"More borrowing capacity boosts spending at every income level." },
+      { id:79, cat:"MC", topic:"Investment Shifters", q:"If businesses expect a boom in consumer demand next year, the investment demand curve will:", o:["Shift right.","Shift left.","Remain unchanged.","Slope upward."], a:0, e:"Higher expected profits increase planned investment at every interest rate." },
+      { id:80, cat:"MC", topic:"Investment Demand", q:"A fall in the real interest rate causes:", o:["A rightward shift in the investment demand curve.","A movement downward along the investment demand curve (higher quantity of investment).","A leftward shift of AE.","Zero change in I."], a:1, e:"Because the real interest rate is on the vertical axis, changing it causes a movement along the ID curve." },
+      { id:81, cat:"MC", topic:"Government Spending", q:"In the AE model, an increase in G shifts the AE curve:", o:["Upward (parallel shift).","Downward.","Makes AE steeper.","Makes AE vertical."], a:0, e:"Autonomous G shifts the entire AE line vertically upward by ΔG." },
+      { id:82, cat:"MC", topic:"Net Exports", q:"A recession in major foreign trading partners will likely cause U.S. net exports (NX) to:", o:["Increase, shifting AE up.","Decrease, shifting AE down.","Stay constant.","Become autonomous."], a:1, e:"Foreign buyers purchase fewer U.S. exports, lowering NX and shifting AE down." },
+      { id:83, cat:"MC", topic:"Net Exports", q:"An increase in imports (M), holding exports constant, will:", o:["Increase NX and AE.","Decrease NX and AE.","Increase equilibrium GDP.","Have no effect on AE."], a:1, e:"Since NX = X - M, higher M reduces NX and shifts AE downward." },
+      { id:84, cat:"MC", topic:"AE Model", q:"The vertical intercept of the AE curve equals:", o:["MPC","Autonomous spending (a + I + G + NX)","Real GDP","MPS"], a:1, e:"When Y = 0, AE consists strictly of all autonomous spending components." },
+      { id:85, cat:"MC", topic:"Keynesian Equilibrium", q:"If AE = 300 + 0.75Y, what is the equilibrium level of Real GDP (Y*)?", o:["$300","$900","$1,200","$1,500"], a:2, e:"Y = 300 + 0.75Y -> 0.25Y = 300 -> Y* = $1,200." },
+      { id:86, cat:"MC", topic:"Keynesian Equilibrium", q:"If AE = 500 + 0.5Y, what is the equilibrium level of Real GDP (Y*)?", o:["$500","$750","$1,000","$2,000"], a:2, e:"Y = 500 + 0.5Y -> 0.5Y = 500 -> Y* = $1,000." },
+      { id:87, cat:"MC", topic:"Keynesian Equilibrium", q:"Using AE = 500 + 0.5Y, if autonomous spending rises by $100, the new equilibrium GDP is:", o:["$1,100","$1,200","$1,500","$2,000"], a:1, e:"k = 1 / 0.5 = 2. ΔY = 2 × 100 = $200, so new Y* = 1000 + 200 = $1,200." },
+      { id:88, cat:"MC", topic:"Macroeconomic Conditions", q:"When Y = $2,000 and AE = $2,200, firms see:", o:["Inventory depletion of $200.","Inventory accumulation of $200.","Equilibrium.","Zero sales."], a:0, e:"AE - Y = $200 shortage/depletion." },
+      { id:89, cat:"MC", topic:"Macroeconomic Conditions", q:"When Y = $2,500 and AE = $2,100, firms see:", o:["Inventory accumulation of $400.","Inventory depletion of $400.","Equilibrium.","Rising prices."], a:0, e:"Y - AE = $400 surplus/accumulation." },
+      { id:90, cat:"MC", topic:"Spending Multiplier", q:"If autonomous exports rise by $30 billion and MPS = 0.2, equilibrium GDP rises by:", o:["$30 billion","$60 billion","$150 billion","$300 billion"], a:2, e:"k = 1 / 0.2 = 5. ΔY = 5 × 30 = $150B." },
+      { id:91, cat:"MC", topic:"Closing Gaps", q:"The spending gap needed to close a recessionary gap is:", o:["Equal to the GDP gap.","Equal to the GDP gap divided by the spending multiplier.","Equal to the GDP gap times the multiplier.","Zero."], a:1, e:"Autonomous spending change = GDP Gap / k." },
+      { id:92, cat:"MC", topic:"Closing Gaps", q:"If Yf = $1,500B, Ye = $1,300B, and MPS = 0.25, the recessionary spending gap is:", o:["$200B","$50B","$100B","$800B"], a:1, e:"k = 4. Spending gap = 200 / 4 = $50B." },
+      { id:93, cat:"MC", topic:"Closing Gaps", q:"To fight high inflation during an inflationary gap, Keynesian fiscal policy recommends:", o:["Raising G and cutting T.","Cutting G and/or raising T.","Doing nothing.","Lowering interest rates."], a:1, e:"Contractionary fiscal policy shifts AE downward to reduce Y back to Yf." },
+      { id:94, cat:"MC", topic:"Closing Gaps", q:"To fight high unemployment during a recessionary gap, Keynesian fiscal policy recommends:", o:["Raising G and/or cutting T.","Cutting G and raising T.","Cutting exports.","Raising taxes on investment."], a:0, e:"Expansionary fiscal policy shifts AE upward to raise Y toward Yf." },
+      { id:95, cat:"MC", topic:"Keynesian Revolution", q:"Which factor did Keynes believe primarily determines employment in the short run?", o:["Total aggregate spending (AE).","The gold supply.","The birth rate.","Tariff rates."], a:0, e:"Firms hire workers based on the level of demand for their output." },
+      { id:96, cat:"MC", topic:"Classical Theory", q:"In the Classical view, flexible wages eliminate unemployment by:", o:["Rising during recessions.","Falling until quantity of labor demanded equals quantity supplied.","Staying permanently fixed.","Increasing taxes."], a:1, e:"Lower wages encourage firms to hire back workers." },
+      { id:97, cat:"MC", topic:"Saving & Consumption", q:"APC (Average Propensity to Consume) equals:", o:["C / Yd","ΔC / ΔYd","S / Yd","Yd / C"], a:0, e:"APC measures the fraction of total disposable income spent on consumption." },
+      { id:98, cat:"MC", topic:"Saving & Consumption", q:"As disposable income rises along a linear consumption function with positive autonomous consumption (a > 0), APC:", o:["Falls.","Rises.","Stays constant.","Equals MPC."], a:0, e:"Autonomous consumption becomes a smaller share of total income as Yd rises." },
+      { id:99, cat:"MC", topic:"Investment", q:"What is 'unplanned inventory investment'?", o:["Planned factory upgrades.","The difference between what firms produce (Y) and what buyers purchase (AE).","Taxes paid on capital.","Household savings."], a:1, e:"Unplanned inventory = Y - AE." },
+      { id:100, cat:"MC", topic:"Investment", q:"If planned investment equals $400B and unplanned inventory change is -$50B, actual investment equals:", o:["$450B","$350B","$400B","$50B"], a:1, e:"Actual investment = Planned I + Unplanned I = 400 + (-50) = $350B." },
+      { id:101, cat:"MC", topic:"MPC & Multiplier", q:"If MPC = 0.0, what is the spending multiplier?", o:["0","1","Infinity","0.5"], a:1, e:"k = 1 / (1 - 0) = 1." },
+      { id:102, cat:"MC", topic:"MPC & Multiplier", q:"If MPC = 1.0, what is the spending multiplier?", o:["0","1","Infinity","2"], a:2, e:"k = 1 / (1 - 1) approaches infinity." },
+      { id:103, cat:"MC", topic:"AE Model", q:"Leakages from the circular flow include:", o:["Investment, G, and Exports.","Saving, Taxes, and Imports.","Consumption only.","Wages only."], a:1, e:"S, T, and M pull income out of the domestic spending stream." },
+      { id:104, cat:"MC", topic:"AE Model", q:"Injections into the circular flow include:", o:["Saving, Taxes, and Imports.","Investment (I), Government Spending (G), and Exports (X).","Dissaving only.","Deficits only."], a:1, e:"I, G, and X add spending back into the circular flow." },
+      { id:105, cat:"MC", topic:"Keynesian Equilibrium", q:"In a simple closed private economy (no G or NX), equilibrium requires:", o:["Planned Investment (I) = Saving (S).","C = Y.","I = 0.","S = 0."], a:0, e:"Y = C + S and AE = C + I; setting AE = Y yields S = I." },
+
+      // === TRUE / FALSE (106-120) ===
+      { id:106, cat:"TF", topic:"Say's Law", q:"True or False: Say's Law states that 'demand creates its own supply.'", o:["True","False"], a:1, e:"False. Say's Law states that 'SUPPLY creates its own demand.'" },
+      { id:107, cat:"TF", topic:"MPC + MPS = 1", q:"True or False: For any change in disposable income, MPC + MPS always equals 1.", o:["True","False"], a:0, e:"True. Extra income is either consumed or saved." },
+      { id:108, cat:"TF", topic:"Consumption Movements vs Shifts", q:"True or False: A change in disposable income shifts the entire consumption function upward or downward.", o:["True","False"], a:1, e:"False. It causes a movement ALONG the existing consumption function." },
+      { id:109, cat:"TF", topic:"Autonomous Consumption", q:"True or False: Autonomous consumption is positive even when disposable income is zero.", o:["True","False"], a:0, e:"True. People still buy basic necessities through borrowing or dissaving." },
+      { id:110, cat:"TF", topic:"45-Degree Line", q:"True or False: Every point on the 45-degree line represents AE = Y.", o:["True","False"], a:0, e:"True. It serves as the equilibrium reference line." },
+      { id:111, cat:"TF", topic:"Macroeconomic Conditions", q:"True or False: When Y > AE, firms experience unplanned inventory depletion.", o:["True","False"], a:1, e:"False. When output exceeds spending, firms experience unplanned inventory ACCUMULATION (a surplus)." },
+      { id:112, cat:"TF", topic:"Investment", q:"True or False: Buying shares of Apple stock on the stock market counts as 'investment (I)' in the Keynesian AE model.", o:["True","False"], a:1, e:"False. Economic investment only includes new physical capital goods and inventories." },
+      { id:113, cat:"TF", topic:"Spending Multiplier", q:"True or False: A higher MPC leads to a smaller spending multiplier.", o:["True","False"], a:1, e:"False. Higher MPC increases the spending multiplier (k = 1 / (1 - MPC))." },
+      { id:114, cat:"TF", topic:"Tax Multiplier", q:"True or False: A $100B tax cut increases GDP by more than a $100B increase in government spending.", o:["True","False"], a:1, e:"False. Government spending has a larger multiplier because 100% of it is spent in round one." },
+      { id:115, cat:"TF", topic:"Recessionary Gap", q:"True or False: A recessionary gap occurs when equilibrium GDP is below full-employment GDP.", o:["True","False"], a:0, e:"True. Ye < Yf." },
+      { id:116, cat:"TF", topic:"Inflationary Gap", q:"True or False: Raising government spending closes an inflationary gap.", o:["True","False"], a:1, e:"False. Raising G worsens inflation; policymakers must cut G or raise T." },
+      { id:117, cat:"TF", topic:"Classical Theory", q:"True or False: Adam Smith favored heavy government price controls to guide the economy.", o:["True","False"], a:1, e:"False. Adam Smith favored laissez-faire and the invisible hand." },
+      { id:118, cat:"TF", topic:"Keynes on Investment", q:"True or False: Keynes used the term 'animal spirits' to describe volatile waves of business optimism and pessimism.", o:["True","False"], a:0, e:"True." },
+      { id:119, cat:"TF", topic:"Net Exports", q:"True or False: Net exports are calculated as Imports minus Exports.", o:["True","False"], a:1, e:"False. NX = Exports minus Imports (X - M)." },
+      { id:120, cat:"TF", topic:"Saving & Dissaving", q:"True or False: When consumption exceeds disposable income, saving is negative (dissaving).", o:["True","False"], a:0, e:"True. S = Yd - C < 0." },
+
+      // === FILL-IN-THE-BLANK (121-135) ===
+      { id:121, cat:"FIB", topic:"Adam Smith", q:"Adam Smith used the metaphor of the _______ hand to describe self-regulating markets.", ans:"invisible", e:"The invisible hand guides resources through self-interest and competition." },
+      { id:122, cat:"FIB", topic:"Say's Law", q:"According to Say's Law, _______ creates its own demand.", ans:"supply", e:"Production generates the income needed to purchase output." },
+      { id:123, cat:"FIB", topic:"Consumption Function", q:"Spending that occurs even when disposable income is zero is called _______ consumption.", ans:"autonomous", e:"It is the vertical intercept 'a' of the consumption function." },
+      { id:124, cat:"FIB", topic:"Saving & Dissaving", q:"When households spend more than their disposable income, they engage in _______.", ans:"dissaving", e:"Dissaving means negative saving (borrowing or drawing down wealth)." },
+      { id:125, cat:"FIB", topic:"MPC + MPS = 1", q:"If MPC is 0.65, then MPS must equal _______.", ans:"0.35", e:"MPS = 1 - 0.65 = 0.35." },
+      { id:126, cat:"FIB", topic:"Keynes on Investment", q:"Keynes used the phrase 'animal _______' to describe waves of investor confidence or fear.", ans:"spirits", e:"Animal spirits drive volatile investment swings." },
+      { id:127, cat:"FIB", topic:"AE Model", q:"The reference line along which AE equals Real GDP at every point is the _______-degree line.", ans:"45", e:"The 45-degree line maps Y on the vertical axis equal to Y on the horizontal axis." },
+      { id:128, cat:"FIB", topic:"Net Exports", q:"Exports minus imports (X - M) is called _______ exports.", ans:"net", e:"NX stands for net exports." },
+      { id:129, cat:"FIB", topic:"Spending Multiplier", q:"If MPS = 0.2, the spending multiplier equals _______.", ans:"5", e:"k = 1 / 0.2 = 5." },
+      { id:130, cat:"FIB", topic:"Spending Multiplier", q:"The simple spending multiplier equals 1 divided by _______.", ans:"mps", e:"k = 1 / MPS = 1 / (1 - MPC)." },
+      { id:131, cat:"FIB", topic:"Macroeconomic Conditions", q:"When Y > AE, firms experience unplanned inventory _______.", ans:"accumulation", e:"Unsold goods pile up in warehouses." },
+      { id:132, cat:"FIB", topic:"Macroeconomic Conditions", q:"When AE > Y, firms experience unplanned inventory _______.", ans:"depletion", e:"Strong demand draws down inventories faster than planned." },
+      { id:133, cat:"FIB", topic:"Recessionary Gap", q:"When equilibrium GDP is below full-employment GDP, the economy has a _______ gap.", ans:"recessionary", e:"Output and employment fall short of potential." },
+      { id:134, cat:"FIB", topic:"Inflationary Gap", q:"When equilibrium GDP exceeds full-employment GDP, the economy has an _______ gap.", ans:"inflationary", e:"Excess aggregate spending drives upward price pressure." },
+      { id:135, cat:"FIB", topic:"Keynesian Equilibrium", q:"At the break-even level of disposable income, household saving equals _______.", ans:"0", e:"At break-even, C = Yd so S = 0." },
+
+      // === GRAPHICAL & ADVANCED QUESTIONS (136-150) ===
+      { id:136, cat:"GRAPH", topic:"Graphical: Consumption Function", q:"Look at the Consumption Function graph below. What does the vertical intercept labeled 'a' represent?", svg:svgC, o:["Marginal propensity to consume","Autonomous consumption","Disposable income","Break-even saving"], a:1, e:"'a' is autonomous consumption—the level of C when Yd = 0." },
+      { id:137, cat:"GRAPH", topic:"Graphical: Consumption Function", q:"In the Consumption Function graph below, what is true at the red 'Break-even' point?", svg:svgC, o:["C > Yd and S < 0","C = Yd and S = 0","C < Yd and S > 0","MPC = 0"], a:1, e:"The 45-degree line intersects C where C = Yd, meaning saving is zero." },
+      { id:138, cat:"GRAPH", topic:"Graphical: Consumption Function", q:"In the graph below, the region to the RIGHT of the break-even point represents:", svg:svgC, o:["Dissaving (C > Yd)","Positive saving (C < Yd)","Autonomous consumption","Negative GDP"], a:1, e:"To the right of break-even, C lies below the 45-degree line, so households save." },
+      { id:139, cat:"GRAPH", topic:"Graphical: Consumption Shift", q:"Which event could cause the consumption function to shift upward from C1 to C2 as shown below?", svg:svgCShift, o:["A sharp drop in stock market wealth.","Higher consumer optimism/confidence.","A decrease in disposable income.","Higher real interest rates."], a:1, e:"Optimistic expectations raise consumption at every level of Yd, shifting C upward." },
+      { id:140, cat:"GRAPH", topic:"Graphical: AE Equilibrium", q:"In the Keynesian Cross graph below, equilibrium Real GDP occurs at:", svg:svgAE, o:["Y1","Y*","Y2","Zero"], a:1, e:"Y* is where the AE line intersects the 45-degree line (AE = Y)." },
+      { id:141, cat:"GRAPH", topic:"Graphical: AE Disequilibrium", q:"At output level Y1 (to the LEFT of Y*) in the graph below, what is true?", svg:svgAE, o:["AE > Y (unplanned inventory depletion).","AE < Y (unplanned inventory accumulation).","AE = Y (equilibrium).","Recessionary gap closed."], a:0, e:"At Y1, the AE curve lies above the 45-degree line, so spending exceeds output." },
+      { id:142, cat:"GRAPH", topic:"Graphical: AE Disequilibrium", q:"At output level Y2 (to the RIGHT of Y*) in the graph below, firms respond to unplanned inventory accumulation by:", svg:svgAE, o:["Increasing output.","Decreasing output toward Y*.","Raising prices.","Leaving GDP at Y2."], a:1, e:"At Y2, AE is below the 45-degree line (surplus), so firms cut output down to Y*." },
+      { id:143, cat:"GRAPH", topic:"Graphical: Recessionary Gap", q:"The graph below shows Ye < Yf. What type of gap is illustrated?", svg:svgGapRec, o:["Inflationary gap","Recessionary gap","Trade surplus","Full employment"], a:1, e:"Equilibrium output (Ye) falls short of full-employment GDP (Yf)." },
+      { id:144, cat:"GRAPH", topic:"Graphical: Recessionary Gap", q:"To close the gap shown in the graph below (shifting AE1 upward to hit Yf on the 45-degree line), Congress should:", svg:svgGapRec, o:["Cut G and raise T.","Increase G and/or cut T.","Lower net exports.","Reduce consumer wealth."], a:1, e:"Expansionary fiscal policy shifts AE1 up so the intersection moves right to Yf." },
+      { id:145, cat:"GRAPH", topic:"Graphical: Inflationary Gap", q:"The graph below shows Ye > Yf. What type of gap is illustrated?", svg:svgGapInf, o:["Recessionary gap","Inflationary gap","Equilibrium","Dissaving"], a:1, e:"Equilibrium GDP exceeds full-employment potential output (Ye > Yf)." },
+      { id:146, cat:"GRAPH", topic:"Graphical: Inflationary Gap", q:"To close the gap shown in the graph below, policymakers should shift AE downward by:", svg:svgGapInf, o:["Cutting G and/or raising T.","Increasing G and cutting T.","Raising subsidies.","Increasing autonomous investment."], a:0, e:"Contractionary fiscal policy cools aggregate expenditure back down to Yf." },
+      { id:147, cat:"GRAPH", topic:"Graphical: Investment Demand", q:"In the Investment Demand (ID) curve below, a decrease in the real interest rate (r) causes:", svg:svgInv, o:["A downward movement along ID (higher investment).","A leftward shift of ID.","A rightward shift of ID.","Zero change in investment."], a:0, e:"Interest rate changes move along the fixed downward-sloping ID curve." },
+      { id:148, cat:"GRAPH", topic:"Graphical: Investment Demand", q:"If corporate taxes rise sharply, how does the Investment Demand (ID) curve below change?", svg:svgInv, o:["Shifts to the left.","Shifts to the right.","Becomes upward sloping.","Becomes horizontal."], a:0, e:"Higher taxes reduce expected profitability, shifting the entire ID curve left." },
+      { id:149, cat:"GRAPH", topic:"Advanced Policy Math", q:"If AE = 400 + 0.8Y and full-employment GDP (Yf) is $2,500B, what is the current GDP gap?", o:["Recessionary gap of $500B","Inflationary gap of $500B","Recessionary gap of $100B","Equilibrium"], a:0, e:"Ye = 400 / 0.2 = $2,000B. Gap = Yf - Ye = 2500 - 2000 = $500B recessionary gap." },
+      { id:150, cat:"GRAPH", topic:"Advanced Policy Math", q:"Using Q149 (AE = 400 + 0.8Y, Ye = $2,000B, Yf = $2,500B), how much G increase closes the gap?", o:["$50B","$100B","$125B","$500B"], a:1, e:"Multiplier k = 1 / 0.2 = 5. ΔG = 500 / 5 = $100B." }
+    ];
+
+    let filtered = [...questions];
+    let currentIndex = 0;
+    let revealed = false;
+    let attempts = 0;
+    let solvedSet = new Set();
+    let correctCount = 0;
+    let answeredCount = 0;
+
+    // Pick an American English (en-US) voice when available
+    let usVoice = null;
+    function loadUSVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      usVoice =
+        voices.find(v => v.lang === "en-US" && /google|samantha|aria|guy|jenny|microsoft/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => v.lang.startsWith("en-")) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      loadUSVoice();
+      window.speechSynthesis.onvoiceschanged = loadUSVoice;
+    }
+
+    const audioToggle = document.getElementById("audioToggle");
+    const questionBox = document.getElementById("questionBox");
+    const questionText = document.getElementById("questionText");
+    const graphWrap = document.getElementById("graphWrap");
+    const hoverHint = document.getElementById("hoverHint");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const counterText = document.getElementById("counterText");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qTopic = document.getElementById("qTopic");
+    const submitFibBtn = document.getElementById("submitFibBtn");
+    const jumpSelect = document.getElementById("jumpSelect");
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakText(text) {
+      if (!audioToggle.checked || !("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      if (usVoice) utter.voice = usVoice;
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatType(cat) {
+      if (cat === "MC") return "Multiple Choice";
+      if (cat === "TF") return "True / False";
+      if (cat === "FIB") return "Fill in the Blank";
+      return "Graphical / Advanced";
+    }
+
+    function populateJumpSelect() {
+      jumpSelect.innerHTML = "";
+      filtered.forEach((q, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `Q#${q.id} (${q.cat})`;
+        jumpSelect.appendChild(opt);
+      });
+      jumpSelect.value = currentIndex;
+    }
+
+    function renderQuestion() {
+      stopSpeech();
+      revealed = false;
+      attempts = 0;
+      const q = filtered[currentIndex];
+      qTypeBadge.textContent = formatType(q.cat);
+      qTopic.textContent = q.topic;
+      questionText.textContent = `Q${q.id}. ${q.q}`;
+      if (q.svg) {
+        graphWrap.innerHTML = q.svg;
+        graphWrap.style.display = "block";
+      } else {
+        graphWrap.innerHTML = "";
+        graphWrap.style.display = "none";
+      }
+      hoverHint.textContent = "Hover your cursor here (or click) to read aloud & show choices";
+      counterText.textContent = `Question ${currentIndex + 1} of ${filtered.length} (Bank #${q.id})`;
+      scoreText.textContent = `Score: ${correctCount} / ${answeredCount} answered`;
+      progressFill.style.width = `${((currentIndex + 1) / filtered.length) * 100}%`;
+      jumpSelect.value = currentIndex;
+
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      optionsContainer.className = "options-container";
+      optionsContainer.innerHTML = "";
+      submitFibBtn.style.display = "none";
+
+      if (q.cat === "FIB") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "fib-input";
+        input.id = "fibInput";
+        input.placeholder = "Type your answer here...";
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") checkFib(); });
+        optionsContainer.appendChild(input);
+      } else {
+        const letters = ["A", "B", "C", "D"];
+        q.o.forEach((choice, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = q.cat === "TF" ? choice : `${letters[idx]}. ${choice}`;
+          btn.onclick = () => checkChoice(idx, btn);
+          optionsContainer.appendChild(btn);
+        });
+      }
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === filtered.length - 1;
+    }
+
+    function revealAndRead() {
+      const q = filtered[currentIndex];
+      if (!revealed) {
+        revealed = true;
+        optionsContainer.classList.add("visible");
+        hoverHint.textContent = "Choices revealed — click to answer or use Read Again below.";
+        if (q.cat === "FIB") submitFibBtn.style.display = "inline-block";
+      }
+      let speech = `Question ${q.id}. ${q.q}. `;
+      if (q.cat !== "FIB") {
+        const letters = ["A", "B", "C", "D"];
+        q.o.forEach((choice, idx) => {
+          speech += q.cat === "TF" ? `${choice}. ` : `Option ${letters[idx]}: ${choice}. `;
+        });
+      }
+      speakText(speech);
+    }
+
+    function finishQuestion(isCorrect, q) {
+      if (!solvedSet.has(q.id)) {
+        solvedSet.add(q.id);
+        answeredCount++;
+        if (isCorrect) correctCount++;
+        scoreText.textContent = `Score: ${correctCount} / ${answeredCount} answered`;
+      }
+    }
+
+    function checkChoice(idx, btn) {
+      const q = filtered[currentIndex];
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      attempts++;
+
+      if (idx === q.a) {
+        btn.classList.add("correct");
+        buttons.forEach(b => b.disabled = true);
+        const msg = `Correct! ${q.e}`;
+        feedbackBox.className = "feedback visible success";
+        feedbackBox.textContent = msg;
+        finishQuestion(attempts === 1, q);
+        speakText(msg);
+      } else if (attempts === 1) {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        const msg = "Not quite! Try again — you have one more attempt.";
+        feedbackBox.className = "feedback visible retry";
+        feedbackBox.textContent = msg;
+        speakText(msg);
+      } else {
+        btn.classList.add("wrong");
+        buttons[q.a].classList.add("correct");
+        buttons.forEach(b => b.disabled = true);
+        const msg = `Incorrect. The correct answer is highlighted in green. Explanation: ${q.e}`;
+        feedbackBox.className = "feedback visible error";
+        feedbackBox.textContent = msg;
+        finishQuestion(false, q);
+        speakText(msg);
+      }
+    }
+
+    function checkFib() {
+      const q = filtered[currentIndex];
+      const input = document.getElementById("fibInput");
+      if (!input) return;
+      const val = input.value.trim().toLowerCase();
+      attempts++;
+
+      if (val === q.ans.toLowerCase()) {
+        input.disabled = true;
+        submitFibBtn.disabled = true;
+        const msg = `Correct! Answer: ${q.ans}. ${q.e}`;
+        feedbackBox.className = "feedback visible success";
+        feedbackBox.textContent = msg;
+        finishQuestion(attempts === 1, q);
+        speakText(msg);
+      } else if (attempts === 1) {
+        const msg = "Not quite! Check your spelling or try one more time.";
+        feedbackBox.className = "feedback visible retry";
+        feedbackBox.textContent = msg;
+        speakText(msg);
+      } else {
+        input.disabled = true;
+        submitFibBtn.disabled = true;
+        const msg = `Incorrect. The correct answer is "${q.ans}". ${q.e}`;
+        feedbackBox.className = "feedback visible error";
+        feedbackBox.textContent = msg;
+        finishQuestion(false, q);
+        speakText(msg);
+      }
+    }
+
+    questionBox.addEventListener("mouseenter", () => { if (!revealed) revealAndRead(); });
+    questionBox.addEventListener("click", revealAndRead);
+    document.getElementById("readAgainBtn").addEventListener("click", revealAndRead);
+    document.getElementById("stopAudioBtn").addEventListener("click", stopSpeech);
+    submitFibBtn.addEventListener("click", checkFib);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; submitFibBtn.disabled = false; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIndex < filtered.length - 1) { currentIndex++; submitFibBtn.disabled = false; renderQuestion(); }
+    });
+    jumpSelect.addEventListener("change", (e) => {
+      currentIndex = Number(e.target.value);
+      submitFibBtn.disabled = false;
+      renderQuestion();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        filtered = cat === "All" ? [...questions] : questions.filter(q => q.cat === cat);
+        currentIndex = 0;
+        submitFibBtn.disabled = false;
+        populateJumpSelect();
+        renderQuestion();
+      });
+    });
+
+    populateJumpSelect();
+    renderQuestion();
+  </script>
+</body>
+</html>
